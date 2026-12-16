@@ -1,0 +1,47 @@
+{
+  "actor": "benthepythondev/arcgis-hub-datasets-scraper",
+  "actor_id": "NUSm4nn7IabvVFKwp",
+  "name": "arcgis-hub-datasets-scraper",
+  "title": "ArcGIS Hub Datasets Scraper - Open GIS Data",
+  "username": "benthepythondev",
+  "description": "Search ArcGIS Hub datasets and export IDs, names, descriptions, owners, organizations, dates, tags, type, access, license and links.",
+  "categories": [
+    "BUSINESS",
+    "DEVELOPER_TOOLS",
+    "AUTOMATION"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-NUSm4nn7IabvVFKwp-6DyjcuarkV-arcgis-hub-datasets-scraper.png",
+  "store_url": "https://apify.com/benthepythondev/arcgis-hub-datasets-scraper",
+  "version": "1.0.5",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Charged for each normalized ArcGIS Hub record saved to the default dataset.",
+        "price_usd_free": 0.002,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "query": "climate",
+    "maxResults": 3
+  },
+  "stats": {
+    "total_runs": 158,
+    "total_users": 2,
+    "users_30d": 1
+  },
+  "generated_at": "2026-12-16T18:55:34Z"
+}

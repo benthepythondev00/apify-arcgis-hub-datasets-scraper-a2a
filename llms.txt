@@ -1,0 +1,53 @@
+# ArcGIS Hub Datasets Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the ArcGIS Hub Datasets Scraper Apify Actor, returning normalized ArcGIS Hub dataset rows and a deterministic catalog summary.
+
+## What it is
+
+ArcGIS Hub Datasets Scraper A2A is a self-hostable A2A v1.0 agent that wraps the public Apify Actor at https://apify.com/benthepythondev/arcgis-hub-datasets-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `arcgis.catalog`: search ArcGIS Hub open-data datasets for a query. Input is query (ArcGIS Hub search expression, default climate, 1 to 300 characters) and maxResults (1 to 1000, default 3). Returns one row per dataset with dataset_id, name, description, owner, source_org, created_at, modified_at, tags, item_type, access, license, dataset_url, source and scraped_at.
+- `arcgis.catalog_summary`: run the same search and compute result count, distributions by source organization, owner, item type, access and license, the 20 most frequent tags, earliest and latest created and modified timestamps, a first-row digest and missing value counts from the returned rows only.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-arcgis-hub-datasets-scraper-a2a.git
+cd apify-arcgis-hub-datasets-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Query input: ArcGIS Hub open-data search expression sent as the q parameter. Default climate.
+- Output fields: dataset_id, name, description, owner, source_org, created_at, modified_at, tags, item_type, access, license, dataset_url, source and scraped_at. created_at and modified_at are the epoch-millisecond values returned by the ArcGIS Hub API.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/arcgis-hub-datasets-scraper
+- Source: https://github.com/benthepythondev00/apify-arcgis-hub-datasets-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"query":"climate","maxResults":5}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or Esri.

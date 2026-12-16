@@ -1,0 +1,86 @@
+{
+  "name": "ArcGIS Hub Datasets Scraper - Open GIS Data",
+  "description": "Search ArcGIS Hub datasets and export IDs, names, descriptions, owners, organizations, dates, tags, type, access, license and links.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-arcgis-hub-datasets-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.5",
+  "documentationUrl": "https://apify.com/benthepythondev/arcgis-hub-datasets-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "arcgis.catalog",
+      "name": "Search ArcGIS Hub open datasets",
+      "description": "Search ArcGIS Hub open-data datasets through the ArcGIS Hub Datasets Scraper Apify Actor and return one normalized row per dataset: dataset_id, name, description, owner, source_org, created_at, modified_at, tags, item_type, access, license, dataset_url, source and scraped_at. Maps directly to the Apify Actor input schema: query (default \"climate\", 1 to 300 characters) and maxResults (1 to 1000, default 3). No login or API key.",
+      "tags": [
+        "arcgis",
+        "gis",
+        "open-data",
+        "geospatial",
+        "datasets",
+        "apify"
+      ],
+      "examples": [
+        "Search ArcGIS Hub datasets for climate",
+        "List open GIS datasets about air quality",
+        "{\"query\": \"climate\", \"maxResults\": 5}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "arcgis.catalog_summary",
+      "name": "Summarize ArcGIS Hub dataset results",
+      "description": "Run the same ArcGIS Hub Datasets Scraper request and return deterministic findings computed only from the returned rows: result count, distributions by source organization, owner, item type, access level and license, the 20 most frequent tags, earliest and latest created and modified timestamps, a first-row digest and missing value counts for the core output fields. No figure is estimated or invented.",
+      "tags": [
+        "arcgis-summary",
+        "open-data-catalog",
+        "metadata",
+        "license",
+        "tags",
+        "apify"
+      ],
+      "examples": [
+        "Summarize ArcGIS Hub datasets for climate",
+        "What is the license breakdown for open GIS datasets about flooding?",
+        "Show the top owners and tags for climate datasets",
+        "{\"skill\": \"arcgis.catalog_summary\", \"query\": \"climate\", \"maxResults\": 10}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-NUSm4nn7IabvVFKwp-6DyjcuarkV-arcgis-hub-datasets-scraper.png"
+}

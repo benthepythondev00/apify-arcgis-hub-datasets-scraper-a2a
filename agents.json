@@ -1,0 +1,282 @@
+[
+  {
+    "name": "ArcGIS Hub Datasets Scraper - Open GIS Data",
+    "description": "Search ArcGIS Hub datasets and export IDs, names, descriptions, owners, organizations, dates, tags, type, access, license and links.",
+    "url": "https://apify-arcgis-hub-datasets-scraper-a2a.example.com/a2a",
+    "version": "1.0.5",
+    "capabilities": [
+      {
+        "name": "catalog",
+        "description": "Search ArcGIS Hub open datasets for a query and return one normalized row per dataset with owner, organization, dates, tags, type, access, license and links.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "default": "climate",
+              "description": "ArcGIS Hub open-data search expression sent as the q parameter (1 to 300 characters). Default climate."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum normalized ArcGIS Hub dataset records saved to the default dataset (1 to 1000). Default 3."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One normalized ArcGIS Hub dataset record with fields dataset_id, name, description, owner, source_org, created_at, modified_at, tags, item_type, access, license, dataset_url, source and scraped_at. Fields not returned for a record are null."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "catalog_summary",
+        "description": "Summarize the returned ArcGIS Hub dataset rows by source organization, owner, item type, access, license, top tags, created and modified date ranges and missing field counts.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "default": "climate",
+              "description": "ArcGIS Hub open-data search expression sent as the q parameter (1 to 300 characters). Default climate."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 3,
+              "description": "Maximum normalized ArcGIS Hub dataset records saved to the default dataset (1 to 1000). Default 3."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "result_count": {
+                  "type": "integer"
+                },
+                "organizations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "organization": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "item_types": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_type": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "access_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "access": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "licenses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "license": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "top_tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "tag": {
+                        "type": "string"
+                      },
+                      "results": {
+                        "type": "integer"
+                      },
+                      "share": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "created": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "earliest": {
+                      "type": [
+                        "integer",
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "latest": {
+                      "type": [
+                        "integer",
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "modified": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "earliest": {
+                      "type": [
+                        "integer",
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "latest": {
+                      "type": [
+                        "integer",
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "missing_fields": {
+                  "type": "object"
+                },
+                "first_result": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-NUSm4nn7IabvVFKwp-6DyjcuarkV-arcgis-hub-datasets-scraper.png",
+    "agent_card_url": "https://apify-arcgis-hub-datasets-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/arcgis-hub-datasets-scraper"
+  }
+]
